@@ -16,8 +16,137 @@ permissions:
   contents: write
 
 jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: latest
+          cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          cache: 'pnpm'
+          registry-url: 'https://registry.npmjs.org'
+      - run: pnpm ci
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEBUG: linkbe,grabghr
+      - run: |
+          node_modules/.bin/newchanges -V
+          node_modules/.bin/newchanges -V
+        env:
+          DEBUG: linkbe,grabghr
+
+  linux-arm:
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: latest
+          cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          cache: 'pnpm'
+          registry-url: 'https://registry.npmjs.org'
+      - run: pnpm ci
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEBUG: linkbe,grabghr
+      - run: |
+          node_modules/.bin/newchanges -V
+          node_modules/.bin/newchanges -V
+        env:
+          DEBUG: linkbe,grabghr
+
+  macos:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: latest
+          cache: true
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          cache: 'pnpm'
+      - name: Install Dependencies
+        run: pnpm ci
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEBUG: linkbe,grabghr
+      - run: |
+          node_modules/.bin/newchanges -V
+          node_modules/.bin/newchanges -V
+        env:
+          DEBUG: linkbe,grabghr
+
+  macos-arm:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: latest
+          cache: true
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          cache: 'pnpm'
+      - name: Install Dependencies
+        run: pnpm ci
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEBUG: linkbe,grabghr
+      - run: |
+          node_modules/.bin/newchanges -V
+          node_modules/.bin/newchanges -V
+        env:
+          DEBUG: linkbe,grabghr
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: latest
+          cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          cache: 'pnpm'
+      - run: pnpm ci
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEBUG: linkbe,grabghr
+      - shell: cmd
+        run: |
+          node_modules\.bin\newchanges -V
+          node_modules\.bin\newchanges -V
+        env:
+          DEBUG: linkbe,grabghr
+      - shell: pwsh
+        run: |
+          .\node_modules\.bin\newchanges -V
+          .\node_modules\.bin\newchanges -V
+        env:
+          DEBUG: linkbe,grabghr
+
   release:
     if: ${{ github.ref_name == 'master' }}
+    needs:
+      - linux
+      - linux-arm
+      - macos
+      - macos-arm
+      - windows
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
