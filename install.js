@@ -7,7 +7,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 
 try {
   const { executable, version } = await grab({
-    repository: 'prantlf/v-newchanges', targetDirectory: __dirname, unpackExecutable: true
+    repository: 'prantlf/v-newchanges',
+    targetDirectory: __dirname,
+    unpackExecutable: true
   })
   console.log('downloaded and unpacked "%s" version %s', executable, version)
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
-import { runAndReplaceLink, reportError } from 'link-bin-executable'
 import { dirname } from 'path'
 import { fileURLToPath } from 'url'
+import { runAndReplaceLink, reportError } from 'link-bin-executable'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 

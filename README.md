@@ -1,7 +1,7 @@
 # New Changes (Changelog) Generator for Node.js
 
 [![Latest version](https://img.shields.io/npm/v/newchanges)
- ![Dependency status](https://img.shields.io/librariesio/release/npm/newchanges)
+![Dependency status](https://img.shields.io/librariesio/release/npm/newchanges)
 ](https://www.npmjs.com/package/newchanges)
 
 Creates or updates the changelog file from commit messages formatted according to [Conventional Commits]. Installs [newchanges] in [Node.js] environments.
@@ -58,7 +58,7 @@ Make sure, that you use [Node.js] version 18 or newer.
 
 ## Contributing
 
-In lieu of a formal styleguide, take care to maintain the existing coding style.  Add unit tests for any new or changed functionality. Lint and test your code using Grunt.
+In lieu of a formal styleguide, take care to maintain the existing coding style. Add unit tests for any new or changed functionality. Lint and test your code using Grunt.
 
 ## License
 
