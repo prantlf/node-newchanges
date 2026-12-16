@@ -1,5 +1,25 @@
 # Changes
 
+## [3.0.0](https://github.com/prantlf/node-newchanges/compare/v2.0.4...v3.0.0) (2026-12-16)
+
+### Chores
+
+* Switch from v-newchanges to go-newchanges ([b8bac78](https://github.com/prantlf/node-newchanges/commit/b8bac7824034d138d206a505b733080fea3f46b7))
+
+### BREAKING CHANGES
+
+Switching from v-newchanges to go-newchanges shouldn't
+break most integrations. The tools are "almost" interchangeable. But
+there're subtle differences in parameters:
+* Duplicated command-line arguments were fixed by renaming some short
+  variants:
+  - -t|--tag-prefix to -x|--tag-prefix
+  - -h|--heading to -z|--heading
+  - -l|--logged-types to -y|--logged-types
+* Bumping the product version is enabled by default. The argument
+  changed from enabliong to disabling:
+  - -b|--bump-product to -B|--no-bump-product
+
 ## [2.0.4](https://github.com/prantlf/node-newchanges/compare/v2.0.3...v2.0.4) (2024-04-01)
 
 ### Bug Fixes
