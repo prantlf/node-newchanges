@@ -7,7 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 
 try {
   const { executable, version } = await grab({
-    repository: 'prantlf/v-newchanges',
+    repository: 'prantlf/go-newchanges',
     targetDirectory: __dirname,
     unpackExecutable: true
   })
